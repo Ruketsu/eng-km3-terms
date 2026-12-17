@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Английский КМ3 — термины и определения</title>
+<style>
+  :root {
+    --ink: #1d2433; --muted: #5b6475; --line: #e3e7ee; --accent: #2f5bd3;
+    --bg-soft: #f5f7fb; --good: #2e9e5b; --good-bg: #eef7f0; --bad: #d14b3c; --bad-bg: #fdeeec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    color: var(--ink); line-height: 1.55; font-size: 15px;
+    max-width: 760px; margin: 0 auto; padding: 28px 18px 60px;
+  }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  .subtitle { color: var(--muted); margin: 0 0 20px; }
+  .tabs { display: flex; gap: 6px; border-bottom: 2px solid var(--line); margin-bottom: 16px; }
+  .tab {
+    border: none; background: none; font: inherit; font-weight: 600; color: var(--muted);
+    padding: 8px 14px; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px;
+  }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+  select, .btn-small {
+    font: inherit; font-size: 14px; padding: 5px 9px; border: 1px solid var(--line);
+    border-radius: 7px; background: #fff; color: var(--ink);
+  }
+  .btn-small { cursor: pointer; }
+  .btn-small:hover { background: var(--bg-soft); }
+  .stats { display: flex; gap: 14px; font-size: 14px; color: var(--muted); margin-bottom: 6px; flex-wrap: wrap; }
+  .stats b { color: var(--ink); }
+  .bar { height: 8px; background: var(--line); border-radius: 5px; overflow: hidden; margin-bottom: 18px; }
+  .bar > div { height: 100%; background: var(--good); width: 0; transition: width .25s; }
+  .card {
+    border: 1px solid var(--line); border-radius: 14px; min-height: 240px; padding: 26px 24px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+    cursor: pointer; user-select: none; background: #fff; box-shadow: 0 2px 10px rgba(29,36,51,.05);
+  }
+  .card.revealed { cursor: default; user-select: text; }
+  .card .tag { font-size: 12px; background: #e8eefc; color: var(--accent); border-radius: 10px; padding: 1px 10px; margin-bottom: 12px; }
+  .card .again { font-size: 12px; background: var(--bad-bg); color: var(--bad); border-radius: 10px; padding: 1px 10px; margin-bottom: 12px; margin-left: 6px; }
+  .front { font-size: 26px; font-weight: 600; }
+  .hint { color: var(--muted); font-size: 13px; margin-top: 18px; }
+  .back { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--line); width: 100%; }
+  .back .answer { font-size: 22px; font-weight: 600; color: var(--accent); }
+  .back .def { text-align: left; font-size: 16px; margin: 0 0 12px; }
+  .back .def-ru { text-align: left; font-size: 15px; color: var(--muted); margin: 0; padding: 10px 12px; background: var(--bg-soft); border-radius: 8px; }
+  .back .term-ru { text-align: left; font-weight: 600; color: var(--accent); margin: 0 0 10px; }
+  .back .label { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 3px; }
+  .actions { display: flex; gap: 12px; margin-top: 16px; }
+  .actions button {
+    flex: 1; font: inherit; font-size: 16px; font-weight: 600; padding: 13px; border-radius: 10px; cursor: pointer; border: 2px solid;
+  }
+  .actions .no { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }
+  .actions .yes { background: var(--good-bg); color: var(--good); border-color: var(--good); }
+  .actions .show { background: var(--bg-soft); color: var(--accent); border-color: var(--accent); }
+  .actions button:hover { filter: brightness(.97); }
+  .keys { color: var(--muted); font-size: 12px; text-align: center; margin-top: 10px; }
+  .done { text-align: center; padding: 30px 10px; }
+  .done h2 { margin: 0 0 8px; }
+  .hard { text-align: left; margin: 18px auto 0; max-width: 560px; }
+  .hard li { margin: 3px 0; }
+  .hard .cnt { color: var(--bad); font-size: 13px; }
+  .primary { font: inherit; font-weight: 600; padding: 10px 18px; border-radius: 9px; border: none; background: var(--accent); color: #fff; cursor: pointer; margin: 14px 6px 0; }
+  .primary.ghost { background: var(--bg-soft); color: var(--accent); }
+  button, .card { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  @media (hover: none) { .keys { display: none; } }
+  @media (max-width: 520px) {
+    body { padding: 16px 12px 40px; font-size: 14px; }
+    h1 { font-size: 20px; } .subtitle { margin-bottom: 12px; }
+    .tab { padding: 8px 10px; flex: 1; }
+    .controls label, .controls select { width: 100%; }
+    .controls select { margin-top: 4px; }
+    .stats { gap: 8px 12px; font-size: 13px; }
+    .front { font-size: 21px; } .card { padding: 18px 14px; min-height: 200px; }
+    .back .answer { font-size: 19px; } .back .def { font-size: 15px; } .back .def-ru { font-size: 14px; }
+    .actions { position: sticky; bottom: 0; background: #fff; padding: 10px 0; margin-top: 10px; }
+    .actions button { padding: 15px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Английский — КМ3</h1>
+<p class="subtitle">Карточки для подготовки: перевод терминов и определения</p>
+
+<div class="tabs">
+  <button class="tab active" data-mode="tr">Перевод (180)</button>
+  <button class="tab" data-mode="def">Определения</button>
+</div>
+
+<div class="controls" id="controls"></div>
+<div class="stats" id="stats"></div>
+<div class="bar"><div id="bar"></div></div>
+<div id="main"></div>
+<div class="keys">Пробел — показать ответ · ← или 1 — не помню · → или 2 — помню</div>
+
+<script src="data.js"></script>
+<script>
+const SECTIONS = [...new Set(DEFINE.map(d => d[1]))];
+document.querySelector('[data-mode="def"]').textContent = `Определения (${DEFINE.length})`;
+
+let mode = localStorage.getItem('km3_mode') || 'tr';
+let settings = JSON.parse(localStorage.getItem('km3_settings') || '{"dir":"ru-en","sec":"all"}');
+let st = null;        // состояние текущей сессии
+let revealed = false;
+
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function sessionKey() { return mode === 'tr' ? 'km3_tr_' + settings.dir : 'km3_def_' + settings.sec; }
+
+function pool() {
+  if (mode === 'tr') return TRANSLATE.map((_, i) => i);
+  return DEFINE.map((d, i) => i).filter(i => settings.sec === 'all' || DEFINE[i][1] === settings.sec);
+}
+
+function newSession(ids) {
+  const items = ids || pool();
+  st = { total: items.length, queue: shuffle(items.slice()), done: 0, wrong: {}, seen: {} };
+  // для режима «вперемешку» заранее выбираем направление каждой карточки
+  if (mode === 'tr' && settings.dir === 'mix') { st.dirs = {}; items.forEach(i => st.dirs[i] = Math.random() < .5 ? 'ru-en' : 'en-ru'); }
+  save();
+}
+function load() {
+  const raw = localStorage.getItem(sessionKey());
+  st = raw ? JSON.parse(raw) : null;
+  if (!st) newSession();
+}
+function save() {
+  localStorage.setItem(sessionKey(), JSON.stringify(st));
+  localStorage.setItem('km3_mode', mode);
+  localStorage.setItem('km3_settings', JSON.stringify(settings));
+}
+
+function renderControls() {
+  const c = document.getElementById('controls');
+  if (mode === 'tr') {
+    c.innerHTML = `
+      <label>Направление:
+        <select id="dir">
+          <option value="ru-en">русский → английский</option>
+          <option value="en-ru">английский → русский</option>
+          <option value="mix">вперемешку</option>
+        </select></label>
+      <button class="btn-small" id="reset">Начать заново</button>`;
+    c.querySelector('#dir').value = settings.dir;
+    c.querySelector('#dir').onchange = e => { settings.dir = e.target.value; load(); revealed = false; render(); };
+  } else {
+    c.innerHTML = `
+      <label>Раздел:
+        <select id="sec">
+          <option value="all">все разделы</option>
+          ${SECTIONS.map(s => `<option value="${s}">${s} (${DEFINE.filter(d => d[1] === s).length})</option>`).join('')}
+        </select></label>
+      <button class="btn-small" id="reset">Начать заново</button>`;
+    c.querySelector('#sec').value = settings.sec;
+    c.querySelector('#sec').onchange = e => { settings.sec = e.target.value; load(); revealed = false; render(); };
+  }
+  c.querySelector('#reset').onclick = () => {
+    if (st.done > 0 && st.queue.length && !confirm('Сбросить прогресс и начать заново?')) return;
+    newSession(); revealed = false; render();
+  };
+}
+
+function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+function renderStats() {
+  const wrongCnt = Object.keys(st.wrong).length;
+  document.getElementById('stats').innerHTML =
+    `<span>Выучено: <b>${st.done}</b> из <b>${st.total}</b></span>
+     <span>Осталось в очереди: <b>${st.queue.length}</b></span>
+     <span>Было трудных: <b>${wrongCnt}</b></span>`;
+  document.getElementById('bar').style.width = (st.total ? st.done / st.total * 100 : 0) + '%';
+}
+
+function cardHTML(id) {
+  const again = st.wrong[id] ? `<span class="again">повтор ×${st.wrong[id]}</span>` : '';
+  if (mode === 'tr') {
+    const [en, ru] = TRANSLATE[id];
+    const dir = settings.dir === 'mix' ? (st.dirs && st.dirs[id]) || 'ru-en' : settings.dir;
+    const q = dir === 'ru-en' ? ru : en, a = dir === 'ru-en' ? en : ru;
+    return `<div><span class="tag">${dir === 'ru-en' ? 'RU → EN' : 'EN → RU'}</span>${again}</div>
+      <div class="front">${esc(q)}</div>
+      ${revealed ? `<div class="back"><div class="answer">${esc(a)}</div></div>`
+                 : `<div class="hint">Нажмите, чтобы увидеть перевод</div>`}`;
+  }
+  const [term, sec, def, defRu, termRu] = DEFINE[id];
+  return `<div><span class="tag">${esc(sec)}</span>${again}</div>
+    <div class="front">${esc(term)}</div>
+    ${revealed ? `<div class="back">
+        <p class="term-ru">${esc(termRu)}</p>
+        <p class="label">Definition</p>
+        <p class="def"><b>${esc(term)}</b> is ${esc(def)}</p>
+        <p class="label">Перевод</p>
+        <p class="def-ru">${esc(defRu)}</p>
+      </div>`
+      : `<div class="hint">Вспомните определение и нажмите на карточку</div>`}`;
+}
+
+function render() {
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.mode === mode));
+  renderControls(); renderStats();
+  const main = document.getElementById('main');
+  if (!st.queue.length) { main.innerHTML = doneHTML(); bindDone(); return; }
+  const id = st.queue[0];
+  main.innerHTML = `<div class="card ${revealed ? 'revealed' : ''}" id="card">${cardHTML(id)}</div>
+    <div class="actions">${revealed
+      ? `<button class="no" id="no">✗ Не помню</button><button class="yes" id="yes">✓ Помню</button>`
+      : `<button class="show" id="show">Показать ответ</button>`}</div>`;
+  if (!revealed) {
+    document.getElementById('card').onclick = reveal;
+    document.getElementById('show').onclick = reveal;
+  } else {
+    document.getElementById('no').onclick = () => answer(false);
+    document.getElementById('yes').onclick = () => answer(true);
+  }
+}
+
+function reveal() { if (!st.queue.length || revealed) return; revealed = true; render(); }
+
+function answer(ok) {
+  if (!revealed || !st.queue.length) return;
+  const id = st.queue.shift();
+  if (ok) {
+    st.done++;
+  } else {
+    st.wrong[id] = (st.wrong[id] || 0) + 1;
+    // вернуть карточку через несколько слов (3–6), пока не будет «помню»
+    const pos = Math.min(st.queue.length, 3 + Math.floor(Math.random() * 4));
+    st.queue.splice(pos, 0, id);
+  }
+  revealed = false; save(); render();
+}
+
+function label(id) { return mode === 'tr' ? `${TRANSLATE[id][0]} — ${TRANSLATE[id][1]}` : `${DEFINE[id][0]} — ${DEFINE[id][4]}`; }
+
+function doneHTML() {
+  const hard = Object.entries(st.wrong).sort((a, b) => b[1] - a[1]);
+  return `<div class="done">
+    <h2>Готово! 🎉</h2>
+    <p>Все ${st.total} карточек отмечены как «помню».</p>
+    ${hard.length ? `<p>Трудные слова (${hard.length}):</p>
+      <ol class="hard">${hard.map(([id, n]) => `<li>${esc(label(+id))} <span class="cnt">×${n}</span></li>`).join('')}</ol>` : '<p>Ни одной ошибки!</p>'}
+    <button class="primary" id="again">Пройти всё заново</button>
+    ${hard.length ? `<button class="primary ghost" id="hardonly">Повторить только трудные</button>` : ''}
+  </div>`;
+}
+function bindDone() {
+  document.getElementById('again').onclick = () => { newSession(); render(); };
+  const h = document.getElementById('hardonly');
+  if (h) h.onclick = () => { newSession(Object.keys(st.wrong).map(Number)); render(); };
+}
+
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
+  if (t.dataset.mode === mode) return;
+  mode = t.dataset.mode; revealed = false; load(); render();
+});
+
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'SELECT') return;
+  if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); revealed ? null : reveal(); }
+  else if (e.key === 'ArrowLeft' || e.key === '1') answer(false);
+  else if (e.key === 'ArrowRight' || e.key === '2') answer(true);
+});
+
+load(); render();
+</script>
+</body>
+</html>
